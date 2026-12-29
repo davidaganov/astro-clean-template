@@ -14,13 +14,13 @@ npx @davidaganov/stack
 
 Pick **Astro Clean Template**, then:
 
-| Mode            | Description                               |
-| :-------------- | :---------------------------------------- |
-| **Empty**       | Minimal app from `template-empty/`        |
-| **Recommended** | Demo pages plus default optional modules  |
-| **Custom**      | Demo pages; enable **i18n** independently |
+| Mode            | Description                                                       |
+| :-------------- | :---------------------------------------------------------------- |
+| **Empty**       | Minimal app from `template-empty/`                                |
+| **Recommended** | Demo pages plus default optional modules                          |
+| **Custom**      | Choose **i18n** independently; optionally skip demo (`--no-demo`) |
 
-Optional modules: **i18n** (`@mannisto/astro-i18n`).
+Optional modules: **i18n** (`@mannisto/astro-i18n` v3).
 
 ## Layout
 
@@ -30,7 +30,7 @@ Optional modules: **i18n** (`@mannisto/astro-i18n`).
 | `features/demo-pages/` | Demo pages and components |
 | `features/<name>/`     | Optional modules          |
 
-Requirements: Node.js **>= 22.12**
+Requirements: Node.js **>= 22.23.4**
 
 ## License
 
