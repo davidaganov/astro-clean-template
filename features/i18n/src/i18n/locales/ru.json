@@ -1,24 +1,14 @@
 {
-  "home": {
-    "badge": "Шаблон v{version}",
-    "hero": {
-      "title": "Astro Clean",
-      "subtitle": "Шаблон",
-      "description": "Современный Astro стартовый шаблон с темной темой и фиолетовыми акцентами."
-    },
-    "actions": {
-      "getStarted": "Начать",
-      "readMore": "Подробнее"
-    }
-  },
-  "about": {
-    "title": "О проекте",
-    "description": "Узнайте больше об этом шаблоне Astro и его возможностях.",
-    "features": {
-      "astro": "Фреймворк Astro для быстрых статических сайтов",
-      "tailwind": "Tailwind CSS с кастомной фиолетовой темой",
-      "performance": "Молниеносная производительность"
-    },
-    "returnButton": "← Назад"
-  }
+  "home.badge": "Шаблон v{version}",
+  "home.hero.title": "Astro Clean",
+  "home.hero.subtitle": "Шаблон",
+  "home.hero.description": "Современный Astro стартовый шаблон с темной темой и фиолетовыми акцентами.",
+  "home.actions.getStarted": "Начать",
+  "home.actions.readMore": "Подробнее",
+  "about.title": "О проекте",
+  "about.description": "Узнайте больше об этом шаблоне Astro и его возможностях.",
+  "about.features.astro": "Фреймворк Astro для быстрых статических сайтов",
+  "about.features.tailwind": "Tailwind CSS с кастомной фиолетовой темой",
+  "about.features.performance": "Молниеносная производительность",
+  "about.returnButton": "← Назад"
 }

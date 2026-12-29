@@ -1,8 +1,5 @@
 {
   "description": "Multi-language support with @mannisto/astro-i18n",
-  "requires": [
-    "demo-pages"
-  ],
   "copy": [
     "src/i18n",
     "src/pages/[locale]",
@@ -15,12 +12,6 @@
     "src/pages/about.astro"
   ],
   "patches": [
-    {
-      "file": "package.json",
-      "action": "insert-after-marker",
-      "marker": "\"dependencies\": {",
-      "content": "    \"@mannisto/astro-i18n\": \"^1.0.0\","
-    },
     {
       "file": "astro.config.mjs",
       "action": "replace-marker",
@@ -37,145 +28,169 @@
       "file": "src/layouts/DefaultLayout.astro",
       "action": "replace-marker",
       "marker": "// @webstack:imports",
-      "content": "import { Locale } from \"@mannisto/astro-i18n/runtime\"\nimport { LocaleCookie, LocaleHreflang } from \"@mannisto/astro-i18n/components\"\nimport UiLanguageSwitcher from \"@/components/ui/UiLanguageSwitcher.astro\""
+      "content": "import { Locale } from \"@mannisto/astro-i18n/runtime\"\nimport { LocaleCookie, LocaleHreflang } from \"@mannisto/astro-i18n/components\"\nimport UiLanguageSwitcher from \"@/components/ui/UiLanguageSwitcher.astro\"",
+      "optional": true
     },
     {
       "file": "src/layouts/DefaultLayout.astro",
       "action": "replace-marker",
       "marker": "// @webstack:vars",
-      "content": "const locale = Locale.from(Astro.url)\nconst site = Astro.site ?? Astro.url.origin"
+      "content": "const locale = Locale.fromURL(Astro.url)\nconst site = Astro.site ?? Astro.url.origin",
+      "optional": true
     },
     {
       "file": "src/layouts/DefaultLayout.astro",
       "action": "replace-marker",
       "marker": "lang=\"en\"",
-      "content": "lang={locale}"
+      "content": "lang={locale}",
+      "optional": true
     },
     {
       "file": "src/layouts/DefaultLayout.astro",
       "action": "replace-marker",
       "marker": "<!-- @webstack:head -->",
-      "content": "    <LocaleCookie locale={locale} />\n    <LocaleHreflang url={Astro.url} site={site} />"
+      "content": "    <LocaleCookie locale={locale} />\n    <LocaleHreflang url={Astro.url} site={site} />",
+      "optional": true
     },
     {
       "file": "src/layouts/DefaultLayout.astro",
       "action": "replace-marker",
       "marker": "<!-- @webstack:ui -->",
-      "content": "<UiLanguageSwitcher />"
+      "content": "<UiLanguageSwitcher />",
+      "optional": true
     },
     {
       "file": "src/components/pages/home/HomeHero.astro",
       "action": "replace-marker",
       "marker": "// @webstack:imports",
-      "content": "import { t } from \"@mannisto/astro-i18n/runtime\""
+      "content": "import { Locale } from \"@mannisto/astro-i18n/runtime\"\nconst { t } = Locale.use(Astro)",
+      "optional": true
     },
     {
       "file": "src/components/pages/home/HomeHero.astro",
       "action": "replace-marker",
       "marker": "const badge = `v${version}`",
-      "content": "const badge = t(\"home.badge\", { version })"
+      "content": "const badge = t(\"home.badge\", { version })",
+      "optional": true
     },
     {
       "file": "src/components/pages/home/HomeHero.astro",
       "action": "replace-marker",
       "marker": "const title = \"Astro Clean\"",
-      "content": "const title = t(\"home.hero.title\")"
+      "content": "const title = t(\"home.hero.title\")",
+      "optional": true
     },
     {
       "file": "src/components/pages/home/HomeHero.astro",
       "action": "replace-marker",
       "marker": "const subtitle = \"Template\"",
-      "content": "const subtitle = t(\"home.hero.subtitle\")"
+      "content": "const subtitle = t(\"home.hero.subtitle\")",
+      "optional": true
     },
     {
       "file": "src/components/pages/home/HomeHero.astro",
       "action": "replace-marker",
       "marker": "const description = \"A modern Astro starter template with dark theme and violet accents.\"",
-      "content": "const description = t(\"home.hero.description\")"
+      "content": "const description = t(\"home.hero.description\")",
+      "optional": true
     },
     {
       "file": "src/components/pages/home/HomeActions.astro",
       "action": "replace-marker",
       "marker": "// @webstack:imports",
-      "content": "import { t } from \"@mannisto/astro-i18n/runtime\""
+      "content": "import { Locale } from \"@mannisto/astro-i18n/runtime\"\nconst { t } = Locale.use(Astro)",
+      "optional": true
     },
     {
       "file": "src/components/pages/home/HomeActions.astro",
       "action": "replace-marker",
       "marker": "const getStartedLabel = \"Get Started\"",
-      "content": "const getStartedLabel = t(\"home.actions.getStarted\")"
+      "content": "const getStartedLabel = t(\"home.actions.getStarted\")",
+      "optional": true
     },
     {
       "file": "src/components/pages/home/HomeActions.astro",
       "action": "replace-marker",
       "marker": "const readMoreLabel = \"Read More\"",
-      "content": "const readMoreLabel = t(\"home.actions.readMore\")"
+      "content": "const readMoreLabel = t(\"home.actions.readMore\")",
+      "optional": true
     },
     {
       "file": "src/components/pages/about/AboutPage.astro",
       "action": "replace-marker",
       "marker": "// @webstack:imports",
-      "content": "import { t } from \"@mannisto/astro-i18n/runtime\""
+      "content": "import { Locale } from \"@mannisto/astro-i18n/runtime\"\nconst { t } = Locale.use(Astro)",
+      "optional": true
     },
     {
       "file": "src/components/pages/about/AboutPage.astro",
       "action": "replace-marker",
       "marker": "const heading = \"About\"",
-      "content": "const heading = t(\"about.title\")"
+      "content": "const heading = t(\"about.title\")",
+      "optional": true
     },
     {
       "file": "src/components/pages/about/AboutPage.astro",
       "action": "replace-marker",
       "marker": "const description = \"Learn more about this Astro template and its features.\"",
-      "content": "const description = t(\"about.description\")"
+      "content": "const description = t(\"about.description\")",
+      "optional": true
     },
     {
       "file": "src/components/pages/about/AboutPage.astro",
       "action": "replace-marker",
       "marker": "const returnLabel = \"← Return\"",
-      "content": "const returnLabel = t(\"about.returnButton\")"
+      "content": "const returnLabel = t(\"about.returnButton\")",
+      "optional": true
     },
     {
       "file": "src/components/pages/about/AboutInfo.astro",
       "action": "replace-marker",
       "marker": "// @webstack:imports",
-      "content": "import { t } from \"@mannisto/astro-i18n/runtime\""
+      "content": "import { Locale } from \"@mannisto/astro-i18n/runtime\"\nconst { t } = Locale.use(Astro)",
+      "optional": true
     },
     {
       "file": "src/components/pages/about/AboutInfo.astro",
       "action": "replace-marker",
       "marker": "text: \"Astro framework for fast static sites\"",
-      "content": "text: t(\"about.features.astro\")"
+      "content": "text: t(\"about.features.astro\")",
+      "optional": true
     },
     {
       "file": "src/components/pages/about/AboutInfo.astro",
       "action": "replace-marker",
       "marker": "text: \"Tailwind CSS with custom violet theme\"",
-      "content": "text: t(\"about.features.tailwind\")"
+      "content": "text: t(\"about.features.tailwind\")",
+      "optional": true
     },
     {
       "file": "src/components/pages/about/AboutInfo.astro",
       "action": "replace-marker",
       "marker": "text: \"Lightning fast performance\"",
-      "content": "text: t(\"about.features.performance\")"
+      "content": "text: t(\"about.features.performance\")",
+      "optional": true
     },
     {
       "file": "src/components/ui/UiLink.astro",
       "action": "replace-marker",
       "marker": "// @webstack:imports",
-      "content": "import { Locale } from \"@mannisto/astro-i18n/runtime\""
+      "content": "import { Locale } from \"@mannisto/astro-i18n/runtime\"",
+      "optional": true
     },
     {
       "file": "src/components/ui/UiLink.astro",
       "action": "replace-marker",
       "marker": "// @webstack:vars",
-      "content": "const locale = Locale.from(Astro.url)"
+      "content": "const locale = Locale.fromURL(Astro.url)",
+      "optional": true
     },
     {
       "file": "src/components/ui/UiLink.astro",
       "action": "replace-marker",
       "marker": "const normalizedHref = isExternal ? href : href",
-      "content": "const normalizedHref = isExternal ? href : Locale.url(locale, href)"
+      "content": "const normalizedHref = isExternal ? href : Locale.url(locale, href)",
+      "optional": true
     },
     {
       "file": "src/pages/404.astro",
@@ -187,7 +202,7 @@
       "file": "src/pages/404.astro",
       "action": "replace-marker",
       "marker": "// @webstack:vars",
-      "content": "const locale = Locale.from(Astro.url)"
+      "content": "const locale = Locale.fromURL(Astro.url)"
     },
     {
       "file": "src/pages/404.astro",
@@ -213,5 +228,10 @@
       "marker": "// @webstack:script-init",
       "content": "  initI18n()"
     }
-  ]
+  ],
+  "packageJson": {
+    "dependencies": {
+      "@mannisto/astro-i18n": "^3.1.0"
+    }
+  }
 }
